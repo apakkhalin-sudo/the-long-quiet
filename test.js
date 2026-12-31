@@ -21,7 +21,7 @@ await send("Page.navigate",{url:"file://"+path.resolve("dist/index.html")});awai
 const fit=()=>js("document.documentElement.scrollWidth<=390");
 const shot=async(f,full)=>{await js("scrollTo(0,0)");const r=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:full});fs.writeFileSync("dist/"+f,Buffer.from(r.result.data,"base64"))};
 ok("365 day cells",await js("document.querySelectorAll('.c').length")===365);
-ok("114 marks",await js("document.querySelectorAll('.d').length")===114);
+ok("139 marks",await js("document.querySelectorAll('.d').length")===139);
 ok("no sideways scroll, English",await fit());
 await shot("mobile.png",true);
 await click("#play");await sleep(2000);
@@ -34,7 +34,7 @@ await click("#play");const c=await js("$('clock').textContent");await sleep(500)
 await click("#play");await sleep(38500);
 ok("full sweep ends on day 365",/Day 365 of 365/.test(await js("$('clock').textContent")));
 ok("button resets",await js("$('play').textContent")==="Play the year");
-for(const [k,n] of [["blog",18],["review",48],["clip",45],["product",3],["all",114]]){await click(`[data-k=${k}]`);const g=await js("document.querySelectorAll('.d').length");ok("filter "+k,g===n,g)}
+for(const [k,n] of [["blog",18],["review",48],["clip",45],["product",28],["all",139]]){await click(`[data-k=${k}]`);const g=await js("document.querySelectorAll('.d').length");ok("filter "+k,g===n,g)}
 const d=await js("osc");await click('[data-d="2026-06-04"]');ok("tap a day shows and sounds it",/WhatsApp/.test(await js("$('say').textContent"))&&await js("osc")>d);
 await click("#lang");await sleep(200);
 ok("Lao toggle",await js("document.documentElement.lang==='lo'&&document.querySelector('h1').textContent==='ຄວາມງຽບອັນຍາວນານ'"));

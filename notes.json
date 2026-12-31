@@ -1,5 +1,156 @@
 [
- {"date":"2026-11-20","title":"FitandI, my health tracker, runs in a browser for the first time","url":"https://fitandi.akkhalin.tech/app/","kind":"product"},
- {"date":"2026-12-29","title":"First two data tools go public on the Apify Store","url":"https://apify.com/assertive_amanita/worldbank-contract-awards","kind":"product"},
- {"date":"2026-12-30","title":"First open dataset: World Bank contract awards","url":"https://github.com/apakkhalin-sudo/world-bank-contract-awards-dataset","kind":"product"}
+ {
+  "date": "2026-03-11",
+  "title": "Sellbird, an AI sales agent, first commit",
+  "kind": "product",
+  "url": "https://sellbird.akkhalin.tech/"
+ },
+ {
+  "date": "2026-04-27",
+  "title": "My website, akkhalin.tech",
+  "kind": "product",
+  "url": "https://akkhalin.tech/"
+ },
+ {
+  "date": "2026-05-07",
+  "title": "Message Hub",
+  "kind": "product"
+ },
+ {
+  "date": "2026-05-17",
+  "title": "yourPOS, a point of sale",
+  "kind": "product",
+  "url": "https://yourpos.akkhalin.tech/"
+ },
+ {
+  "date": "2026-05-17",
+  "title": "yourAI, a personal and business assistant",
+  "kind": "product",
+  "url": "https://yourai.akkhalin.tech/"
+ },
+ {
+  "date": "2026-07-04",
+  "title": "ifodea.com running on my own server",
+  "kind": "product",
+  "url": "https://ifodea.com/"
+ },
+ {
+  "date": "2026-07-16",
+  "title": "An AI agent for my assistant",
+  "kind": "product"
+ },
+ {
+  "date": "2026-07-23",
+  "title": "Voice tools for my AI assistant",
+  "kind": "product"
+ },
+ {
+  "date": "2026-07-26",
+  "title": "Apex, shared memory and tools for my agents",
+  "kind": "product"
+ },
+ {
+  "date": "2026-08-04",
+  "title": "A PC agent for my Windows computer",
+  "kind": "product"
+ },
+ {
+  "date": "2026-08-05",
+  "title": "A phone agent for Android",
+  "kind": "product"
+ },
+ {
+  "date": "2026-08-13",
+  "title": "A trading bot goes live",
+  "kind": "product"
+ },
+ {
+  "date": "2026-08-17",
+  "title": "A football betting bot",
+  "kind": "product"
+ },
+ {
+  "date": "2026-10-11",
+  "title": "A WhatsApp bridge",
+  "kind": "product"
+ },
+ {
+  "date": "2026-10-19",
+  "title": "A resume API",
+  "kind": "product"
+ },
+ {
+  "date": "2026-10-21",
+  "title": "yourMENTOR",
+  "kind": "product",
+  "url": "https://yourmentor.akkhalin.tech/"
+ },
+ {
+  "date": "2026-11-07",
+  "title": "LottoLab",
+  "kind": "product",
+  "url": "https://lottolab.akkhalin.tech/"
+ },
+ {
+  "date": "2026-11-10",
+  "title": "FitandI, spec written",
+  "kind": "product",
+  "url": "https://fitandi.akkhalin.tech/"
+ },
+ {
+  "date": "2026-11-16",
+  "title": "A short-video pipeline",
+  "kind": "product"
+ },
+ {
+  "date": "2026-11-20",
+  "title": "FitandI, my health tracker, runs in a browser for the first time",
+  "url": "https://fitandi.akkhalin.tech/app/",
+  "kind": "product"
+ },
+ {
+  "date": "2026-11-23",
+  "title": "A private AI explainer site",
+  "kind": "product"
+ },
+ {
+  "date": "2026-11-26",
+  "title": "FitandI, first Android build",
+  "kind": "product",
+  "url": "https://fitandi.akkhalin.tech/"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "FitandI gets accounts and sync",
+  "kind": "product",
+  "url": "https://fitandi.akkhalin.tech/"
+ },
+ {
+  "date": "2026-12-22",
+  "title": "InfoHub",
+  "kind": "product"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "OpenCompany, private AI on your own server",
+  "kind": "product",
+  "url": "https://opencompany.akkhalin.tech/"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "First two data tools go public on the Apify Store",
+  "url": "https://apify.com/assertive_amanita/worldbank-contract-awards",
+  "kind": "product"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "First open dataset: World Bank contract awards",
+  "url": "https://github.com/apakkhalin-sudo/world-bank-contract-awards-dataset",
+  "kind": "product"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "A Lao voice keyboard",
+  "kind": "product"
+ }
 ]
