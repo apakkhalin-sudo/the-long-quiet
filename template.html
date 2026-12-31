@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Quiet: my 2026 archive</title>
+<style>
+:root{--bg:#10201d;--ink:#f3ead7;--dim:#9db0a5;--line:#2a413b;--blog:#7cc4a4;--review:#e9b44c;--clip:#ee7b5b;--product:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Noto Serif Lao",serif;overflow-wrap:break-word}
+main{max-width:1080px;margin:auto;padding:48px 20px 80px}h1{font-size:clamp(38px,8vw,84px);line-height:1;margin:0 0 16px;font-weight:400}
+.lead{max-width:36em;font-size:19px;color:var(--dim)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 12px}
+button{font:14px system-ui,"Noto Sans Lao";color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,.d:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#map{display:grid;gap:3px}.m{display:grid;grid-template-columns:44px repeat(31,1fr);gap:3px;align-items:end;border-bottom:1px solid var(--line);min-height:26px;padding:3px 0}
+.m>span{font:13px system-ui,"Noto Sans Lao";color:var(--dim)}.c{display:flex;flex-direction:column-reverse;gap:2px;align-items:center;min-height:16px;border-radius:3px}
+.c.now{background:#ffffff22}.c:empty::after{content:"";width:3px;height:3px;border-radius:9px;background:var(--line);margin-bottom:5px}
+.top{display:flex;justify-content:flex-end;gap:8px}.c{cursor:pointer}#clock{font:14px system-ui,"Noto Sans Lao";color:var(--dim);min-height:22px;position:sticky;top:0;background:var(--bg);padding:4px 0;z-index:1}#say ul{margin:8px 0 0;padding-left:18px}html:lang(lo) h1{line-height:1.35;font-size:clamp(30px,7.8vw,84px)}.d{flex:none;width:100%;max-width:14px;height:9px;border:0;border-radius:2px;padding:0}.blog{background:var(--blog)}.review{background:var(--review)}.clip{background:var(--clip)}.product{background:var(--product)}
+#say{min-height:96px;margin:22px 0;padding:18px 20px;border-left:3px solid var(--review);background:#ffffff08}#say b{display:block;font-size:20px;font-weight:400}#say a{color:var(--review)}
+.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:40px}.n strong{display:block;font-size:46px;font-weight:400;line-height:1.1}.n span{color:var(--dim)}
+footer{margin-top:48px;color:var(--dim);font-size:14px}@media(max-width:600px){.m{grid-template-columns:32px repeat(31,1fr);gap:1px}}
+</style></head><body><main>
+<div class="top"><button id="snd" aria-pressed="true"></button><button id="lang"></button></div>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="bar" id="bar"></div><div id="clock"></div><div id="map"></div>
+<div id="say" aria-live="polite"></div>
+<div class="n" id="n"></div>
+<footer><p data-t="sound"></p><p data-t="foot"></p></footer>
+</main><script>
+const D=/*DATA*/;
+const L={en:{title:"The Long Quiet",lead:"Every mark is something I put online in 2026, on the day it went out. Press play: one tick is one empty day, and each mark sounds a reed note. Wait for December.",
+kinds:{blog:"Blog posts",review:"Reviews",clip:"Short videos",product:"Products"},all:"Everything",play:"Play the year",stop:"Stop",on:"Sound on",off:"Sound off",other:"ລາວ",pick:"Pick a day, or press play.",open:"Open it",views:"views",empty:"Nothing went online.",
+months:"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),day:(d,q)=>`Day ${d} of 365 · `+(q?`${q} quiet days in a row`:"something went out"),
+stats:["things put online","days in the longest silence","of it in December","YouTube views in total"],
+sound:"The sound is synthesised in your browser and is not a recording of a khaen. It borrows the notes of lai yai (A C D E G), one of the khaen's five pentatonic modes. Sources: ",
+foot:"Built from public pages and a list of my own uploads. A short video posted on three apps counts three times. Titles stay as published. View counts cover YouTube only, as of 31 December 2026."},
+lo:{title:"ຄວາມງຽບອັນຍາວນານ",lead:"ແຕ່ລະຈຸດແມ່ນສິ່ງທີ່ຂ້ອຍເອົາລົງອອນລາຍໃນປີ 2026 ຕາມມື້ທີ່ເຜີຍແຜ່. ກົດຫຼິ້ນ: ສຽງເຄາະໜຶ່ງເທື່ອແມ່ນມື້ຫວ່າງໜຶ່ງມື້ ແລະ ແຕ່ລະຈຸດຈະດັງເປັນສຽງລີ້ນແຄນຈຳລອງ. ລໍຖ້າເດືອນທັນວາ.",
+kinds:{blog:"ບົດຄວາມ",review:"ຣີວິວ",clip:"ວິດີໂອສັ້ນ",product:"ຜະລິດຕະພັນ"},all:"ທັງໝົດ",play:"ຫຼິ້ນໝົດປີ",stop:"ຢຸດ",on:"ເປີດສຽງຢູ່",off:"ປິດສຽງຢູ່",other:"English",pick:"ເລືອກມື້ໃດໜຶ່ງ ຫຼື ກົດຫຼິ້ນ.",open:"ເປີດເບິ່ງ",views:"ຄັ້ງເບິ່ງ",empty:"ບໍ່ມີຫຍັງເຜີຍແຜ່.",
+months:"ມ.ກ. ກ.ພ. ມີ.ນ. ມ.ສ. ພ.ພ. ມິ.ຖ. ກ.ລ. ສ.ຫ. ກ.ຍ. ຕ.ລ. ພ.ຈ. ທ.ວ.".split(" "),day:(d,q)=>`ມື້ທີ ${d} ຈາກ 365 · `+(q?`ງຽບຕິດຕໍ່ກັນ ${q} ມື້`:"ມີຜົນງານອອກ"),
+stats:["ສິ່ງທີ່ເອົາລົງອອນລາຍ","ມື້ ຄືຊ່ວງງຽບທີ່ຍາວທີ່ສຸດ","ຢູ່ໃນເດືອນທັນວາ","ຍອດເບິ່ງ YouTube ທັງໝົດ"],
+sound:"ສຽງນີ້ສ້າງຂຶ້ນໃນບຣາວເຊີ ບໍ່ແມ່ນສຽງບັນທຶກຈາກແຄນແທ້. ໃຊ້ໂນ້ດຂອງລາຍໃຫຍ່ (A C D E G) ເຊິ່ງເປັນໜຶ່ງໃນຫ້າລາຍແຄນແບບຫ້າສຽງ. ແຫຼ່ງອ້າງອີງ: ",
+foot:"ສ້າງຈາກໜ້າເວັບສາທາລະນະ ແລະ ລາຍການອັບໂຫຼດຂອງຂ້ອຍເອງ. ວິດີໂອສັ້ນທີ່ໂພສໃນສາມແອັບ ນັບເປັນສາມ. ຫົວຂໍ້ຄົງໄວ້ຕາມທີ່ເຜີຍແຜ່. ຍອດເບິ່ງນັບສະເພາະ YouTube ຮອດວັນທີ 31 ທັນວາ 2026."}};
+const SRC=[["Wikipedia: Khaen","https://en.wikipedia.org/wiki/Khaen"],["Pat Missin: the khaen","http://www.patmissin.com/history/khaen.html"]];
+const $=i=>document.getElementById(i);let kind=null,timer=null,lang="en",sound=true,sel=null,pos=null,ac,out,wave;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const T=()=>L[lang],nice=d=>+d.slice(8)+" "+T().months[+d.slice(5,7)-1];
+const DAYS=Array.from({length:365},(_,i)=>new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10));
+const on=k=>D.filter(x=>x.date===k&&(!kind||x.kind===kind));
+// lai yai, two octaves from A3
+const HZ=[220,261.63,293.66,329.63,392,440,523.25,587.33,659.26,783.99],BASE={blog:0,review:2,clip:5,product:7};
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);
+wave=ac.createPeriodicWave(new Float32Array(8),Float32Array.of(0,.7,1,.45,.3,.2,.12,.08))}if(ac.state!=="running")ac.resume()}
+function tone(f,at,len,vol,type){const o=ac.createOscillator(),g=ac.createGain();type?o.type=type:o.setPeriodicWave(wave);o.frequency.value=f;
+g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(out);o.start(at);o.stop(at+len)}
+function voice(list){if(!sound)return;audio();const t=ac.currentTime;if(!list.length)return tone(1200,t,.04,.025,"sine");
+list.forEach((x,i)=>{const f=HZ[(BASE[x.kind]+i)%HZ.length],v=.22/Math.sqrt(list.length),at=t+i*.012;tone(f,at,.7,v);tone(f*1.004,at,.7,v*.5)})}
+function show(k){sel=k;const say=$("say");if(!k)return say.replaceChildren(el("b",{textContent:T().pick}));const list=on(k);
+say.replaceChildren(el("small",{textContent:nice(k)}),list.length?el("ul",{},...list.map(x=>el("li",{},x.title+" · "+T().kinds[x.kind]+(x.views!=null?" · "+x.views+" "+T().views:"")+" · ",el("a",{href:x.url,textContent:T().open,rel:"noopener",target:"_blank"})))):el("b",{textContent:T().empty}))}
+function pick(k){if(timer)stop();show(k);voice(on(k))}
+function draw(){const map=$("map");map.replaceChildren();T().months.forEach((m,i)=>{const row=el("div",{className:"m"},el("span",{textContent:m}));
+DAYS.filter(k=>+k.slice(5,7)===i+1).forEach(k=>{const c=el("div",{className:"c",onclick:()=>pick(k)});c.dataset.d=k;
+on(k).forEach(x=>{const b=el("button",{className:"d "+x.kind,title:x.title});b.setAttribute("aria-label",nice(k)+": "+x.title);c.append(b)});row.append(c)});map.append(row)})}
+function clock(){if(pos===null)return $("clock").textContent="";let q=0;for(let i=pos;i>=0&&!on(DAYS[i]).length;i--)q++;$("clock").textContent=nice(DAYS[pos])+" · "+T().day(pos+1,q)}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=T().play;document.querySelectorAll(".now").forEach(e=>e.classList.remove("now"))}
+function play(){if(timer)return stop();if(sound)audio();let i=0;$("play").textContent=T().stop;timer=setInterval(()=>{document.querySelector(".now")?.classList.remove("now");if(i>=365)return stop();
+pos=i;const k=DAYS[i],list=on(k);document.querySelector(`[data-d="${k}"]`).classList.add("now");voice(list);clock();if(list.length)show(k);i++},100)}
+function bar(){const t=T();$("bar").replaceChildren(el("button",{id:"play",textContent:timer?t.stop:t.play,onclick:play}),...[null,...Object.keys(t.kinds)].map(k=>{const b=el("button",{textContent:k?t.kinds[k]:t.all,onclick:()=>{if(timer)stop();kind=k;pos=null;bar();draw();clock();show(sel)}});b.dataset.k=k||"all";b.setAttribute("aria-pressed",k===kind);return b}))}
+function stats(){const all=[...new Set(D.map(x=>x.date))].sort();let gap=0,prev=Date.UTC(2025,11,31);all.forEach(d=>{const t=Date.parse(d);gap=Math.max(gap,(t-prev)/864e5-1);prev=t});
+const dec=D.filter(x=>x.date>="2026-12").length;
+$("n").replaceChildren(...[D.length,Math.round(gap),Math.round(dec/D.length*100)+"%",D.reduce((s,x)=>s+(x.views||0),0).toLocaleString("en")].map((a,i)=>el("div",{},el("strong",{textContent:a}),el("span",{textContent:T().stats[i]}))))}
+function render(){const t=T();document.documentElement.lang=lang;document.title=t.title;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+document.querySelector("[data-t=sound]").append(...SRC.flatMap(([n,u],i)=>[i?", ":"",el("a",{href:u,textContent:n,rel:"noopener",target:"_blank",style:"color:inherit"})]));
+$("lang").textContent=t.other;$("snd").textContent=sound?t.on:t.off;$("snd").setAttribute("aria-pressed",sound);bar();draw();stats();show(sel);clock()}
+$("lang").onclick=()=>{lang=lang==="en"?"lo":"en";render()};
+$("snd").onclick=()=>{sound=!sound;if(!sound&&ac)ac.suspend();$("snd").textContent=sound?T().on:T().off;$("snd").setAttribute("aria-pressed",sound)};
+render();
+</script></body></html>
